@@ -102,6 +102,34 @@ the wait returns `TIMED_OUT` immediately.
 
 `head_commit_sha` is a full SHA of 40 or 64 hexadecimal characters; any other value raises `ValueError` before a request. A review pinned to another head ends the wait on the read that names it. Its outcome is `INCOMPLETE` whatever the review's own status, its last gap has the reason code `HEAD_COMMIT_MISMATCH`, and `reason` says that the review is pinned to another head commit. A settled review that names no head has `HEAD_COMMIT_UNAVAILABLE` instead and is not `COMPLETED` either. `outcome.review.head_commit_sha` is the commit the review is pinned to. A patch review's head is a derived revision ID, so no commit matches it. In a GitHub Actions `pull_request` job, `GITHUB_SHA` is the merge commit; pass the pull request's head.
 
+## Find reviews waiting too long
+
+For a queue alert, use the creation time of each review, including time spent
+waiting to start. This example prints up to five IDs without fetching review
+details or writing repository names or findings to the job log.
+
+```python
+from datetime import UTC, datetime, timedelta
+from proofline import review_backlog
+
+report = review_backlog(
+    client.iter_reviews(organization_id),
+    as_of=datetime.now(UTC),
+    older_than=timedelta(minutes=30),
+    limit=5,
+)
+print(report.pending, report.running, report.overdue_count)
+for item in report.oldest:
+    print(item.review_id, item.status, item.age)
+```
+
+Use timezone-aware dates. The threshold is inclusive. The counts cover every
+distinct review in the input, even when the sample is shorter. A terminal state
+supersedes an active one on overlapping pages. Running supersedes pending.
+Results use increasing UUID order to break ties. The helper retains one small
+record per ID and accepts 1 to 100 sample entries. Pagination errors propagate,
+so the caller cannot mistake a truncated scan for a quiet queue.
+
 ## Review exports
 
 Analytics exports are in private beta (`beta-pr-automation`). When the organization selected for the call is not admitted, the call raises `ProoflineError` with HTTP status `403` and `code` `"private_beta_required"`. To request access, an administrator of that organization opens Settings → Workspace → General & Notifications → Private beta in the Proofline console, selects Show features in private beta and chooses Request access for PR automation.
