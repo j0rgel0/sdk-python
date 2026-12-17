@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A Python SDK walkthrough by Jorge López Valdez. Count overdue reviews across overlapping pages without fetching findings.">
+<title>Which reviews need attention? · Jorge López Valdez</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#080f1a;color:#edf7ff;font:17px/1.55 system-ui,sans-serif}main{max-width:970px;margin:auto;padding:clamp(18px,4vw,48px) 5%}nav,footer{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;align-items:center;font:600 13px/1.6 ui-monospace,monospace;color:#8ce4d0}h1{font-size:clamp(29px,5vw,48px);line-height:1.1;letter-spacing:-.04em;margin:32px 0 12px}p{color:#bac9dc;margin:0 0 20px;max-width:72ch}video{width:100%;height:auto;display:block;aspect-ratio:16/9;background:#0e1a28;border:1px solid #31526a;border-radius:12px}a{color:#8ce4d0;text-underline-offset:.24em}a:hover{color:white}footer{margin:14px 0 28px;color:#b2c4dc;font-weight:400}details{border-top:1px solid #1e384c;padding-top:18px}summary{cursor:pointer;font-weight:600}details p{margin-top:16px}pre{font-size:14px;overflow:auto;background:#132336;padding:18px}code{color:#bdecff}
+</style>
+<main>
+<nav><span>JORGE LÓPEZ VALDEZ &nbsp; / &nbsp; PYTHON SDK</span><a href="https://github.com/j0rgel0/sdk-python/pull/1">Read the pull request ↗</a></nav>
+<h1>Which reviews need attention?</h1>
+<p>Two result pages show six rows. One review has already finished. See how a small Python helper finds both overdue reviews and keeps the alert to one line.</p>
+<video controls playsinline preload="metadata" width="1600" height="900" poster="poster.jpg" aria-label="Python review backlog walkthrough"><source src="walkthrough.mp4" type="video/mp4"><track src="walkthrough.vtt" kind="captions" srclang="en" label="English">Your browser can download the walkthrough below.</video>
+<footer><span>01:32 · Synthetic narration · Local tests with synthetic inputs</span><a href="walkthrough.mp4" download>Download MP4</a></footer>
+<details><summary>Reproduce the result</summary><p>Use Python 3.13 in a fresh virtual environment. The demo uses two local pages of SDK fixtures. No API key or live account is needed.</p>
+<pre>git clone -b demo-video https://github.com/j0rgel0/sdk-python.git
+cd sdk-python
+python -m pip install -r requirements-dev.txt
+python docs/demo.py
+python -m pytest -q tests/test_backlog.py</pre>
+<p>Expected output includes two pending reviews, one running, two overdue, and a sample containing review #1. Reversing the pages yields the same result. See the <a href="https://github.com/j0rgel0/sdk-python/blob/demo-video/docs/demo.py">demo script</a> and the <a href="https://github.com/j0rgel0/sdk-python/blob/feature/review-backlog/proofline/backlog.py">implementation</a>.</p></details>
+<footer>Independent contribution to the Proofline Python SDK · Built with AI assistance</footer>
+</main></html>

@@ -1,0 +1,87 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.114
+Which code reviews actually need
+attention? These two pages have
+
+00:00:04.114 --> 00:00:08.639
+six rows but just four distinct
+reviews. Counting the rows would
+
+00:00:08.639 --> 00:00:12.342
+page an engineer about a review that
+already finished.
+
+00:00:12.892 --> 00:00:17.626
+This Python SDK helper reads the
+summaries we already have. It
+
+00:00:17.626 --> 00:00:22.791
+takes a fixed, time zone aware clock,
+an age threshold and a
+
+00:00:22.791 --> 00:00:27.094
+sample limit. No extra requests for
+review details are needed.
+
+00:00:27.644 --> 00:00:32.331
+Here is the important choice. A
+completed run wins over a running
+
+00:00:32.331 --> 00:00:37.018
+one, even if an older page arrives
+later. A change in creation
+
+00:00:37.018 --> 00:00:41.706
+time for the same ID is inconsistent,
+so the helper refuses to
+
+00:00:41.706 --> 00:00:42.096
+guess.
+
+00:00:42.646 --> 00:00:47.552
+The helper counts every active review.
+It keeps a small sample of
+
+00:00:47.552 --> 00:00:52.457
+the oldest overdue items. Ties use the
+review ID so two monitors
+
+00:00:52.457 --> 00:00:56.954
+see the same order. The report leaves
+out environment names and
+
+00:00:56.954 --> 00:00:57.363
+findings.
+
+00:00:57.913 --> 00:01:02.667
+Here is the output from our two pages.
+Review two drops out.
+
+00:01:02.667 --> 00:01:07.024
+Reviews one and four cross the thirty
+minute threshold. With a
+
+00:01:07.024 --> 00:01:11.778
+sample limit of one, we see only review
+one, but the overdue
+
+00:01:11.778 --> 00:01:13.363
+count still reads two.
+
+00:01:13.913 --> 00:01:18.294
+Reversing the input gives the same
+result. Tests also cover
+
+00:01:18.294 --> 00:01:22.238
+overlapping pages, time zones, clock
+skew, and the exact
+
+00:01:22.238 --> 00:01:27.496
+threshold. All ten new cases passed
+along with the rest of the
+
+00:01:27.496 --> 00:01:31.439
+Python suite. The example is in the
+pull request.
+
